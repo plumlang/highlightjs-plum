@@ -30,3 +30,4 @@
     <span class="hljs-string">&quot;stop&quot;</span>, <span class="hljs-string">&quot;halt&quot;</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-built_in">drop</span>(<span class="hljs-string">&quot;stopping&quot;</span>)
     <span class="hljs-keyword">else</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-built_in">drop</span>(<span class="hljs-string">&quot;unknown&quot;</span>)
 }
+<span class="hljs-keyword">plant</span> size <span class="hljs-operator">=</span> <span class="hljs-keyword">match</span> count { <span class="hljs-number">0</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-string">&quot;none&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-string">&quot;few&quot;</span>, <span class="hljs-keyword">else</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-string">&quot;many&quot;</span>, }

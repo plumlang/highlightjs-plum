@@ -30,3 +30,4 @@ match command {
     "stop", "halt" => drop("stopping")
     else => drop("unknown")
 }
+plant size = match count { 0 => "none", 1, 2 => "few", else => "many", }

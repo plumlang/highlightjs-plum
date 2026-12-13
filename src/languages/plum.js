@@ -140,12 +140,27 @@ export default function(hljs) {
     contains: [] // filled in below, once the string modes exist
   };
 
+  // A nested `{expression}` in a format gives the width or precision:
+  // "{name:<{width}}", "{ratio:>{w}.{digits + 1}f}". Its braces are part of
+  // the format; the expression is highlighted like an interpolation.
+  const FORMAT_EXPRESSION = {
+    scope: 'subst',
+    begin: /\{/,
+    end: /\}/,
+    excludeBegin: true,
+    excludeEnd: true,
+    keywords: PLUM_KEYWORDS,
+    contains: [] // filled in below, like SUBST
+  };
+
   const FORMAT_SPEC = {
     scope: 'symbol',
     begin: /:/,
-    // The lexer ends a format at `}`, `"` or the end of the line.
+    // The lexer ends a format at `}`, `"` or the end of the line; the `}`
+    // of a nested `{expression}` doesn't end it.
     end: /(?=[}"\n])/,
     excludeBegin: true,
+    contains: [ FORMAT_EXPRESSION ],
     relevance: 0
   };
 
@@ -159,6 +174,25 @@ export default function(hljs) {
       SUBST
     ],
     relevance: 0
+  };
+
+  // `r"..."` and `r"""..."""`: no escapes and no interpolation. `r"..."`
+  // ends at the next `"` (`r"C:\dir\"` is complete) and can't span lines.
+  // The `r` must start a token: `bar"x"` is a name and a string.
+  const RAW_STRING = {
+    scope: 'string',
+    relevance: 0,
+    variants: [
+      {
+        begin: /\br"""/,
+        end: /"""/
+      },
+      {
+        begin: /\br"/,
+        end: /"/,
+        illegal: /\n/
+      }
+    ]
   };
 
   const STRING = {
@@ -317,6 +351,7 @@ export default function(hljs) {
   const EXPRESSION = [
     BLOCK_COMMENT,
     hljs.HASH_COMMENT_MODE,
+    RAW_STRING,
     TRIPLE_STRING,
     STRING,
     NUMBER,
@@ -355,6 +390,10 @@ export default function(hljs) {
 
   SUBST.contains = [
     FORMAT_SPEC,
+    ...NESTED,
+    ...EXPRESSION
+  ];
+  FORMAT_EXPRESSION.contains = [
     ...NESTED,
     ...EXPRESSION
   ];

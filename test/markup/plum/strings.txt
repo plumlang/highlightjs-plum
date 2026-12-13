@@ -13,3 +13,12 @@ plant poem = """
     Plums are "purple" # still text
     {count} of them, \u{1F351}
     """
+plant sized = "[{name:<{width}}] [{ratio:>{width}.{digits + 1}f}] [{LIMIT:{width * 2}}]"
+plant cell = "{xs[0]:^{widths[i]}}|{total:{w}.2}"
+plant pattern = r"^\d+(\.\d*)?{2,3} # not a comment"
+plant folder = r"C:\plum\"
+plant json = r"""{"name": "plum", "path": "C:\plum\"}"""
+plant block = r"""
+    \n stays, {braces} stay, "quotes" too
+    """
+plant parts = bar"x" + r""

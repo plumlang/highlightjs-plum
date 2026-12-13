@@ -6,7 +6,8 @@
 //   2. sample.plum highlights with no illegal text, and every token
 //      `plum tokens` reports in it gets the right scope: keywords as above,
 //      numbers `number`, strings `string`, the text after an interpolation
-//      `subst`, formats `symbol`, and names and operators are neither
+//      `subst`, formats (FORMAT and FORMAT_HEAD, the text of a format
+//      before a nested `{width}`) `symbol`, and names and operators are neither
 //      strings nor comments;
 //   3. every comment is a comment (`#`, `##` and nested `#[ ... ]#` block
 //      comments, every character of them), and every `#` in a string is
@@ -67,17 +68,27 @@ function scopesByPosition(html) {
 // Where comments start in Plumlang source (a `#` outside a string), every
 // character of block comments, and the `#`s inside strings, as
 // "line:column" (1-based, code points): following strings, escapes, """
-// strings, {interpolation} with nested brackets and nested #[ ]#.
+// strings, r"raw" strings, {interpolation} with nested brackets and nested
+// #[ ]#.
 function hashes(text) {
   const comments = [], inStrings = [], inBlocks = new Set();
-  const mode = []; // "s" in a "string, "t" in a """string, a bracket in code
+  // "s" in a "string, "t" in a """string, "r" and "R" in r"..." and
+  // r"""...""", a bracket in code
+  const mode = [];
   const chars = Array.from(text);
   let line = 1, col = 0;
   const at = (i, s) => chars.slice(i, i + s.length).join("") === s;
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i], top = mode[mode.length - 1];
     col++;
-    if (c === "\n") { line++; col = 0; if (top === "s") mode.pop(); continue; }
+    if (c === "\n") { line++; col = 0; if (top === "s" || top === "r") mode.pop(); continue; }
+    if (top === "r" || top === "R") {
+      // Raw strings: no escapes, no interpolation.
+      if (c === "#") inStrings.push(`${line}:${col}`);
+      else if (top === "R" && at(i, '"""')) { mode.pop(); i += 2; col += 2; }
+      else if (top === "r" && c === '"') mode.pop();
+      continue;
+    }
     if (top === "s" || top === "t") {
       if (c === "#") inStrings.push(`${line}:${col}`);
       if (c === "\\") { i++; col++; }
@@ -105,7 +116,10 @@ function hashes(text) {
       while (i + 1 < chars.length && chars[i + 1] !== "\n") { i++; col++; }
       continue;
     }
-    if (at(i, '"""')) { mode.push("t"); i += 2; col += 2; }
+    const tokenStart = i === 0 || !/[A-Za-z0-9_]/.test(chars[i - 1]);
+    if (tokenStart && at(i, 'r"""')) { mode.push("R"); i += 3; col += 3; }
+    else if (tokenStart && at(i, 'r"')) { mode.push("r"); i++; col++; }
+    else if (at(i, '"""')) { mode.push("t"); i += 2; col += 2; }
     else if (c === '"') mode.push("s");
     else if ("{([".includes(c)) mode.push(c);
     else if ("})]".includes(c)) mode.pop();
@@ -157,7 +171,7 @@ const LITERAL = { GOOD: "literal", BAD: "literal", NONE: "literal", SELF: "varia
     if (kind === "INT" || kind === "FLOAT") want = ["number"];
     else if (kind === "STRING" || kind === "STRING_HEAD") want = ["string"];
     else if (kind === "STRING_MID" || kind === "STRING_TAIL") want = ["subst"];
-    else if (kind === "FORMAT") want = ["symbol"];
+    else if (kind === "FORMAT" || kind === "FORMAT_HEAD") want = ["symbol"];
     else if (kind in LITERAL) want = [LITERAL[kind]];
     else if (!["IDENT", "UNDERSCORE", "ERROR"].includes(kind) && /^[a-z]/.test(text)) want = ["keyword"];
     checked++;

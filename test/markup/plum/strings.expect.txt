@@ -13,3 +13,12 @@
     Plums are &quot;purple&quot; # still text
     <span class="hljs-subst">{count}</span> of them, <span class="hljs-char escape_">\u{1F351}</span>
     &quot;&quot;&quot;</span>
+<span class="hljs-keyword">plant</span> sized <span class="hljs-operator">=</span> <span class="hljs-string">&quot;[<span class="hljs-subst">{name:<span class="hljs-symbol">&lt;{<span class="hljs-subst">width</span>}</span>}</span>] [<span class="hljs-subst">{ratio:<span class="hljs-symbol">&gt;{<span class="hljs-subst">width</span>}.{<span class="hljs-subst">digits <span class="hljs-operator">+</span> <span class="hljs-number">1</span></span>}f</span>}</span>] [<span class="hljs-subst">{<span class="hljs-variable constant_">LIMIT</span>:<span class="hljs-symbol">{<span class="hljs-subst">width <span class="hljs-operator">*</span> <span class="hljs-number">2</span></span>}</span>}</span>]&quot;</span>
+<span class="hljs-keyword">plant</span> cell <span class="hljs-operator">=</span> <span class="hljs-string">&quot;<span class="hljs-subst">{xs[<span class="hljs-number">0</span>]:<span class="hljs-symbol">^{<span class="hljs-subst">widths[i]</span>}</span>}</span>|<span class="hljs-subst">{total:<span class="hljs-symbol">{<span class="hljs-subst">w</span>}.2</span>}</span>&quot;</span>
+<span class="hljs-keyword">plant</span> pattern <span class="hljs-operator">=</span> <span class="hljs-string">r&quot;^\d+(\.\d*)?{2,3} # not a comment&quot;</span>
+<span class="hljs-keyword">plant</span> folder <span class="hljs-operator">=</span> <span class="hljs-string">r&quot;C:\plum\&quot;</span>
+<span class="hljs-keyword">plant</span> json <span class="hljs-operator">=</span> <span class="hljs-string">r&quot;&quot;&quot;{&quot;name&quot;: &quot;plum&quot;, &quot;path&quot;: &quot;C:\plum\&quot;}&quot;&quot;&quot;</span>
+<span class="hljs-keyword">plant</span> block <span class="hljs-operator">=</span> <span class="hljs-string">r&quot;&quot;&quot;
+    \n stays, {braces} stay, &quot;quotes&quot; too
+    &quot;&quot;&quot;</span>
+<span class="hljs-keyword">plant</span> parts <span class="hljs-operator">=</span> bar<span class="hljs-string">&quot;x&quot;</span> <span class="hljs-operator">+</span> <span class="hljs-string">r&quot;&quot;</span>

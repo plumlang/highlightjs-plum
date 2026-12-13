@@ -27,16 +27,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: plumlang/setup-plum@v1
+      # plum from plumlang's main, the branch the sample comes from, not the
+      # latest release: new syntax is in the sample before it is released.
+      - uses: actions/checkout@v4
+        with:
+          repository: plumlang/plumlang
+          path: .plumlang
+          persist-credentials: false
+      - name: Build plum
+        run: |
+          make -C .plumlang -j2
+          .plumlang/plum --version
+          echo "$GITHUB_WORKSPACE/.plumlang" >> "$GITHUB_PATH"
       - run: npm ci
       - name: Markup tests
         run: |
           node tools/build.js -t node plum
           ONLY_EXTRA=true npx mocha test/markup
-      # plumlang's tests/highlight/ from main: every keyword, and every token
-      # of sample.plum as `plum tokens` reads it.
+      # plumlang's tests/highlight/ from the same checkout as plum: every
+      # keyword, and every token of sample.plum as `plum tokens` reads it.
       - name: Shared highlighting sample
-        run: node extra/highlightjs-plum/test/sample.cjs
+        run: node extra/highlightjs-plum/test/sample.cjs .plumlang/tests/highlight
       - name: dist/ is up to date
         run: |
           node tools/build.js -t cdn plum

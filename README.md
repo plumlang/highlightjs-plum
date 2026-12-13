@@ -14,7 +14,9 @@ The grammar follows the Plumlang lexer and covers:
   `1..5` is a range, not a float.
 - **Strings**: `"..."` and `"""..."""`, escapes (`\n`, `\{`, `\u{1F351}`, ...),
   and `{interpolation}` with the expression highlighted inside it, nested
-  strings included, and its `{value:format}` spec.
+  strings included, and its `{value:format}` spec, whose width or precision
+  may be an expression (`{ratio:>{width}.{digits}f}`); raw strings `r"..."`
+  and `r"""..."""`, with no escapes or interpolation.
 - **Comments**: `#` to the end of the line, `##` doc comments (as comments:
   highlight.js has no scope of its own for them), and `#[ ... ]#` block
   comments, nested and over several lines. A `#` inside a string is text.

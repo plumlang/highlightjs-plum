@@ -31,3 +31,13 @@ match command {
     else => drop("unknown")
 }
 plant size = match count { 0 => "none", 1, 2 => "few", else => "many", }
+
+for n in 99..=0 step -1 {
+    drop(n)
+}
+plant step = 2
+plant evens = list(0..10 step step)
+for step in steps {
+    drop(step - 1)
+}
+plant thrown = maybe ?? throw ValueError("none")

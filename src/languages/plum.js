@@ -332,6 +332,15 @@ export default function(hljs) {
     ]
   };
 
+  // `step` is a keyword only after a range, `99..=0 step -1`, and a name
+  // elsewhere: here, when a value follows it (`plant step = 2`,
+  // `for step in xs`, `step - 1` and `step and x` keep it a name).
+  const STEP = {
+    scope: 'keyword',
+    match: /\bstep\b(?=[ \t]+(?!(?:and|or|in|is|as)\b)-?[A-Za-z0-9_(])/,
+    relevance: 0
+  };
+
   // The lexer's operators, longest first: `//=` `**=` `<<=` `>>=` `..=`,
   // `..` `->` `=>` `?.` `??`, then the rest with an optional `=`.
   const OPERATOR = {
@@ -358,6 +367,7 @@ export default function(hljs) {
     CONSTANT,
     MEMBER,
     TYPE_NAME,
+    STEP,
     FUNCTION_CALL,
     OPERATOR
   ];

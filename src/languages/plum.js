@@ -328,7 +328,26 @@ export default function(hljs) {
         ],
         scope: { 1: 'operator' }
       },
-      { match: regex.concat(/\./, IDENT_RE) }
+      { match: regex.concat(/\./, IDENT_RE) },
+      // A tuple's item by number, `pair.0`, `pair?.1`: plain digits, so
+      // `nested.0.1` is two items, not the float `0.1`.
+      {
+        match: [
+          /\?\./,
+          /[0-9]+/
+        ],
+        scope: {
+          1: 'operator',
+          2: 'number'
+        }
+      },
+      {
+        match: [
+          /\./,
+          /[0-9]+/
+        ],
+        scope: { 2: 'number' }
+      }
     ]
   };
 

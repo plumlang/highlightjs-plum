@@ -1,0 +1,12 @@
+branch divmod(a: int, b: int) -> (int, int) => (a // b, a % b)
+plant (q, r) = divmod(17, 5)
+root (LOW, HIGH) = (1, 10)
+plant ((x, y), _) = ((1, 2), "x")
+plant pair: (str, float?) = ("pi", 3.14)
+plant table: map[(int, int), list[(str, float?)]] = {:}
+plant f: ((int) -> int)? = none
+(q, r) = (r, q)
+drop(pair.0, pair?.1, nested.0.1, 0..10, 2.5)
+for i, (name, size) in xs.enumerate() {
+    drop(match pair { (0, _) => "zero", (_, n) => "{n}" })
+}

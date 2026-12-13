@@ -31,3 +31,13 @@
     <span class="hljs-keyword">else</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-built_in">drop</span>(<span class="hljs-string">&quot;unknown&quot;</span>)
 }
 <span class="hljs-keyword">plant</span> size <span class="hljs-operator">=</span> <span class="hljs-keyword">match</span> count { <span class="hljs-number">0</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-string">&quot;none&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-string">&quot;few&quot;</span>, <span class="hljs-keyword">else</span> <span class="hljs-operator">=&gt;</span> <span class="hljs-string">&quot;many&quot;</span>, }
+
+<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-number">99</span><span class="hljs-operator">..=</span><span class="hljs-number">0</span> <span class="hljs-keyword">step</span> <span class="hljs-operator">-</span><span class="hljs-number">1</span> {
+    <span class="hljs-built_in">drop</span>(n)
+}
+<span class="hljs-keyword">plant</span> step <span class="hljs-operator">=</span> <span class="hljs-number">2</span>
+<span class="hljs-keyword">plant</span> evens <span class="hljs-operator">=</span> <span class="hljs-type">list</span>(<span class="hljs-number">0</span><span class="hljs-operator">..</span><span class="hljs-number">10</span> <span class="hljs-keyword">step</span> step)
+<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> steps {
+    <span class="hljs-built_in">drop</span>(step <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+}
+<span class="hljs-keyword">plant</span> thrown <span class="hljs-operator">=</span> maybe <span class="hljs-operator">??</span> <span class="hljs-keyword">throw</span> <span class="hljs-type">ValueError</span>(<span class="hljs-string">&quot;none&quot;</span>)

@@ -188,18 +188,21 @@ export default function(hljs) {
         end: /"""/
       },
       {
+        // An unclosed r"... ends with its line, as in the lexer.
         begin: /\br"/,
-        end: /"/,
-        illegal: /\n/
+        end: /"|(?=\n)/
       }
     ]
   };
 
+  // A string ends at its closing quote or, when that is missing, at the end
+  // of its line, as in the Plumlang lexer. (`illegal: /\n/` is not enough:
+  // highlight.js ignores illegal matches by default, and the string would
+  // run on to the next quote.)
   const STRING = {
     scope: 'string',
     begin: /"/,
-    end: /"/,
-    illegal: /\n/,
+    end: /"|(?=\n)/,
     contains: [
       ESCAPE,
       hljs.BACKSLASH_ESCAPE,

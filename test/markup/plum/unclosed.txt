@@ -1,0 +1,6 @@
+plant a = "no closing quote
+plant b = 1
+plant c = r"raw without end
+plant d = 2
+plant e = "{count} done
+plant f = "closed"

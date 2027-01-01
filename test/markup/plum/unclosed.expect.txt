@@ -1,0 +1,6 @@
+<span class="hljs-keyword">plant</span> a <span class="hljs-operator">=</span> <span class="hljs-string">&quot;no closing quote</span>
+<span class="hljs-keyword">plant</span> b <span class="hljs-operator">=</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">plant</span> c <span class="hljs-operator">=</span> <span class="hljs-string">r&quot;raw without end</span>
+<span class="hljs-keyword">plant</span> d <span class="hljs-operator">=</span> <span class="hljs-number">2</span>
+<span class="hljs-keyword">plant</span> e <span class="hljs-operator">=</span> <span class="hljs-string">&quot;<span class="hljs-subst">{count}</span> done</span>
+<span class="hljs-keyword">plant</span> f <span class="hljs-operator">=</span> <span class="hljs-string">&quot;closed&quot;</span>
